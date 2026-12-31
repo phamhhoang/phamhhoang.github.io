@@ -1,0 +1,425 @@
+/* Public CV of Pham Hai Hoang.
+   Plain files only: no scripts, no cookies, nothing loaded from other sites. */
+
+:root {
+  color-scheme: light dark;
+  --paper: #faf7f2;
+  --ink: #1d2430;
+  --muted: #5b6472;
+  --line: #ddd5c8;
+  --accent: #8a3b2a;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #15181d;
+    --ink: #ebe6dc;
+    --muted: #aaa598;
+    --line: #353b45;
+    --accent: #e3a48f;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.65 var(--serif);
+}
+
+::selection { background: var(--accent); color: var(--paper); }
+
+.wrap {
+  width: min(58rem, 100% - 3rem);
+  margin-inline: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+
+a:hover { color: var(--accent); }
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: -999rem;
+  top: 0;
+  padding: .6rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+}
+
+.skip:focus { left: 1rem; top: 1rem; z-index: 2; }
+
+/* Top bar: section links on the left, language switch on the right */
+
+.top {
+  border-bottom: 1px solid var(--line);
+  font-family: var(--sans);
+  font-size: .875rem;
+}
+
+.top .wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.5rem;
+}
+
+.top nav { display: none; gap: 1.6rem; }
+
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--accent); }
+
+@media (min-width: 40rem) {
+  .top nav { display: flex; }
+}
+
+.lang {
+  display: inline-flex;
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.lang > * {
+  padding: .28rem .85rem;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-decoration: none;
+}
+
+.lang [aria-current] { background: var(--ink); color: var(--paper); }
+.lang a { color: var(--muted); }
+.lang a:focus-visible { outline-offset: -3px; border-radius: 999px; }
+
+/* Name, portrait and first lines.
+   The portrait stands above the name on a phone and beside it on a wide screen. */
+
+.hero { padding: 3rem 0 3.25rem; }
+
+.portrait {
+  display: block;
+  width: 7rem;
+  height: 7rem;
+  margin: 0 0 1.9rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  object-fit: cover;
+}
+
+.intro::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 2px;
+  margin-bottom: 1.6rem;
+  background: var(--accent);
+}
+
+@media (min-width: 46rem) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 3rem;
+    padding: 4.5rem 0 3.75rem;
+  }
+
+  .portrait {
+    order: 2;
+    width: 12rem;
+    height: 12rem;
+    margin: 0;
+  }
+}
+
+.kicker {
+  margin: 0 0 .8rem;
+  font-family: var(--sans);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Role on the first line, company on the second */
+
+.kicker .sep { display: none; }
+.kicker .co { display: block; color: var(--muted); }
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 7vw, 4.4rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -.015em;
+}
+
+.lede {
+  max-width: 34rem;
+  margin: 1.3rem 0 0;
+  font-size: clamp(1.2rem, 2.4vw, 1.45rem);
+  font-style: italic;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.75rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--sans);
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+/* Sections: the title sits in a left rail on wide screens */
+
+.block {
+  padding: 2.5rem 0 2.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.block h2 {
+  margin: 0 0 1.25rem;
+  font-family: var(--sans);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+@media (min-width: 52rem) {
+  .block {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    column-gap: 2.5rem;
+  }
+
+  .block h2 { margin: .4rem 0 0; }
+}
+
+.body p {
+  max-width: 40rem;
+  margin: 0 0 1rem;
+}
+
+.body > :last-child { margin-bottom: 0; }
+
+/* One job or one school */
+
+.item { margin: 0 0 1.9rem; }
+.item:last-child { margin-bottom: 0; }
+
+.item .head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1.5rem;
+}
+
+.item h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.when {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.org {
+  max-width: none;
+  margin: .1rem 0 0;
+  font-family: var(--sans);
+  font-size: .95rem;
+  color: var(--muted);
+}
+
+.org b { font-weight: 600; color: var(--ink); }
+
+.item ul {
+  max-width: 40rem;
+  margin: .65rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.item li { margin: .2rem 0; }
+.item li::marker { color: var(--accent); }
+
+.item .text { margin: .65rem 0 0; }
+
+/* Narrow screens: company and place on two lines, with no dot left hanging */
+
+@media (max-width: 35.99rem) {
+  .org .sep { display: none; }
+  .org b { display: block; }
+  .item .head { margin-bottom: .2rem; }
+}
+
+/* Skills and languages: name on the left, detail on the right */
+
+.pairs { margin: 0; }
+
+.pairs dt {
+  margin-top: 1rem;
+  font-family: var(--sans);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.pairs dt:first-child { margin-top: 0; }
+
+.pairs dd { max-width: 40rem; margin: .1rem 0 0; }
+
+@media (min-width: 36rem) {
+  .pairs {
+    display: grid;
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+    gap: .8rem 1.5rem;
+  }
+
+  .pairs dt { margin-top: 0; padding-top: .15rem; }
+  .pairs dd { margin: 0; }
+}
+
+/* Contact */
+
+.button {
+  display: inline-block;
+  margin-top: .25rem;
+  padding: .6rem 1.3rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.button:hover { background: var(--accent); color: var(--paper); }
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem 1.5rem;
+  padding: 1.5rem 0 3rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--sans);
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+.foot p { margin: 0; }
+
+/* Paper: black on white, two pages of A4, the portrait at the top right,
+   the LinkedIn address written out */
+
+@media print {
+  @page { size: A4; margin: 13mm 15mm; }
+
+  :root {
+    --paper: #fff;
+    --ink: #000;
+    --muted: #3a3a3a;
+    --line: #b5b5b5;
+    --accent: #000;
+  }
+
+  html { font-size: 9.5pt; }
+  body { background: #fff; line-height: 1.4; }
+
+  .top, .skip, .screen { display: none; }
+  .wrap { width: auto; }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: 1.5rem;
+    padding: 0 0 1.1rem;
+  }
+
+  .intro::before { display: none; }
+  .portrait { order: 2; width: 26mm; height: 26mm; margin: 0; }
+  .kicker { margin-bottom: .3rem; }
+  .kicker .sep, .kicker .co { display: inline; color: inherit; }
+  h1 { font-size: 2.1rem; }
+  .lede { margin-top: .35rem; font-size: 1.1rem; }
+  .facts { margin-top: .6rem; }
+
+  .block {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    column-gap: 1.25rem;
+    padding: .7rem 0;
+  }
+
+  .block h2 { margin: .25rem 0 0; }
+  .body p, .item ul, .pairs dd { max-width: none; }
+  .body p { margin-bottom: .45rem; }
+
+  .item { margin-bottom: .7rem; break-inside: avoid; }
+  .item h3 { font-size: 1.1rem; }
+  .item ul, .item .text { margin-top: .3rem; }
+  .item li { margin: .05rem 0; }
+  h2, h3 { break-after: avoid; }
+
+  .pairs {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: .35rem 1.25rem;
+  }
+
+  .pairs dt { margin-top: 0; padding-top: .1rem; }
+  .pairs dd { margin: 0; }
+
+  a { text-decoration: none; }
+  a[data-print]::after { content: ": " attr(data-print); }
+
+  .button { margin: 0; padding: 0; border: 0; font: inherit; color: inherit; }
+
+  .foot { padding: .6rem 0 0; }
+}
