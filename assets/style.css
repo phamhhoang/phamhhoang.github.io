@@ -1,23 +1,27 @@
 /* Public CV of Pham Hai Hoang.
-   Plain files only: no scripts, no cookies, nothing loaded from other sites. */
+   Plain files only: no scripts, no cookies, nothing loaded from other sites.
+   One narrow column: the name as a wordmark, a short greeting, compact entries. */
 
 :root {
   color-scheme: light dark;
   --paper: #faf7f2;
   --ink: #1d2430;
+  --soft: #3b4350;
   --muted: #5b6472;
   --line: #ddd5c8;
   --accent: #8a3b2a;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, "Courier New", monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --paper: #15181d;
     --ink: #ebe6dc;
+    --soft: #cbc6b8;
     --muted: #aaa598;
-    --line: #353b45;
+    --line: #2c313a;
     --accent: #e3a48f;
   }
 }
@@ -38,15 +42,17 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 1.0625rem/1.55 var(--serif);
+  font: 1rem/1.55 var(--serif);
 }
 
 ::selection { background: var(--accent); color: var(--paper); }
 
 .wrap {
-  width: min(58rem, 100% - 3rem);
+  width: min(42rem, 100% - 2.5rem);
   margin-inline: auto;
 }
+
+.paper { display: none; }
 
 a {
   color: inherit;
@@ -75,173 +81,130 @@ a:focus-visible {
 
 .skip:focus { left: 1rem; top: 1rem; z-index: 2; }
 
-/* Top bar: section links on the left, language switch on the right */
+/* Top: the name and the language switch on one line, the section links below */
 
-.top {
-  border-bottom: 1px solid var(--line);
-  font-family: var(--sans);
-  font-size: .875rem;
-}
+.top { padding-top: 1.25rem; }
 
-.top .wrap {
+.bar {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
-  min-height: 3.5rem;
 }
 
-.top nav { display: none; gap: 1.6rem; }
+.name {
+  font-family: var(--sans);
+  font-size: .95rem;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.top nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem 1.1rem;
+  margin-top: .7rem;
+  font-family: var(--mono);
+  font-size: .8rem;
+}
 
 .top nav a { color: var(--muted); text-decoration: none; }
 .top nav a:hover { color: var(--accent); }
 
-@media (min-width: 40rem) {
-  .top nav { display: flex; }
-}
-
 .lang {
   display: inline-flex;
-  margin-left: auto;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 6px;
   overflow: hidden;
+  font-family: var(--mono);
 }
 
 .lang > * {
-  padding: .28rem .85rem;
-  font-size: .8rem;
-  font-weight: 600;
+  padding: .2rem .65rem;
+  font-size: .75rem;
   letter-spacing: .06em;
   text-decoration: none;
 }
 
 .lang [aria-current] { background: var(--ink); color: var(--paper); }
 .lang a { color: var(--muted); }
-.lang a:focus-visible { outline-offset: -3px; border-radius: 999px; }
+.lang a:focus-visible { outline-offset: -3px; }
 
-/* Name, portrait and first lines.
-   The portrait stands above the name on a phone and beside it on a wide screen. */
+/* Greeting: a small portrait, one line of welcome, two lines of who I am */
 
-.hero { padding: 2rem 0 2.25rem; }
+.hero { padding: 2.5rem 0 1.9rem; }
 
 .portrait {
   display: block;
-  width: 7rem;
-  height: 7rem;
-  margin: 0 0 1.3rem;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin: 0 0 1.1rem;
   border: 1px solid var(--line);
   border-radius: 50%;
   background: #fff;
   object-fit: cover;
 }
 
-.intro::before {
-  content: "";
-  display: block;
-  width: 3rem;
-  height: 2px;
-  margin-bottom: 1.1rem;
-  background: var(--accent);
-}
-
-@media (min-width: 46rem) {
+@media (min-width: 34rem) {
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    column-gap: 3rem;
-    padding: 2.75rem 0 2.5rem;
+    column-gap: 1.5rem;
   }
 
-  .portrait {
-    order: 2;
-    width: 12rem;
-    height: 12rem;
-    margin: 0;
-  }
+  .portrait { width: 6.5rem; height: 6.5rem; margin: 0; }
 }
-
-.kicker {
-  margin: 0 0 .8rem;
-  font-family: var(--sans);
-  font-size: .8rem;
-  font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-/* Role on the first line, company on the second */
-
-.kicker .sep { display: none; }
-.kicker .co { display: block; color: var(--muted); }
 
 h1 {
   margin: 0;
-  font-size: clamp(2.6rem, 7vw, 4.4rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -.015em;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.15;
 }
 
 .lede {
-  max-width: 34rem;
-  margin: .9rem 0 0;
-  font-size: clamp(1.2rem, 2.4vw, 1.45rem);
-  font-style: italic;
+  margin: .45rem 0 0;
+  font-size: 1.12rem;
   line-height: 1.45;
-  text-wrap: balance;
+  color: var(--soft);
 }
 
 .facts {
   display: flex;
   flex-wrap: wrap;
-  gap: .4rem 1.75rem;
-  margin: 1.2rem 0 0;
+  gap: .2rem 1.1rem;
+  margin: .8rem 0 0;
   padding: 0;
   list-style: none;
-  font-family: var(--sans);
-  font-size: .9rem;
+  font-family: var(--mono);
+  font-size: .8rem;
   color: var(--muted);
 }
 
-/* Sections: the title sits in a left rail on wide screens */
+/* Sections */
 
 .block {
-  padding: 1.6rem 0 1.75rem;
+  padding: 1.6rem 0 1.7rem;
   border-top: 1px solid var(--line);
 }
 
 .block h2 {
   margin: 0 0 .9rem;
   font-family: var(--sans);
-  font-size: .8rem;
-  font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--accent);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
-@media (min-width: 52rem) {
-  .block {
-    display: grid;
-    grid-template-columns: 11rem minmax(0, 1fr);
-    column-gap: 2.5rem;
-  }
-
-  .block h2 { margin: .4rem 0 0; }
-}
-
-.body p {
-  max-width: 40rem;
-  margin: 0 0 .7rem;
-}
-
+.body p { margin: 0 0 .65rem; }
 .body > :last-child { margin-bottom: 0; }
 
-/* One job or one school */
+/* One job or one school: title and years on one line, the rest below */
 
-.item { margin: 0 0 1.2rem; }
+.item { margin: 0 0 1.15rem; }
 .item:last-child { margin-bottom: 0; }
 
 .item .head {
@@ -249,53 +212,45 @@ h1 {
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  column-gap: 1.5rem;
+  column-gap: 1.25rem;
 }
 
 .item h3 {
   margin: 0;
-  font-size: 1.2rem;
+  font-family: var(--sans);
+  font-size: 1rem;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 .when {
   margin: 0;
-  font-family: var(--sans);
-  font-size: .875rem;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--mono);
+  font-size: .78rem;
   white-space: nowrap;
   color: var(--muted);
 }
 
 .org {
-  max-width: none;
-  margin: .1rem 0 0;
+  margin: 0;
   font-family: var(--sans);
-  font-size: .95rem;
+  font-size: .88rem;
   color: var(--muted);
 }
 
-.org b { font-weight: 600; color: var(--ink); }
+.org b { font-weight: 600; color: var(--soft); }
 
 .item ul {
-  max-width: 40rem;
-  margin: .4rem 0 0;
-  padding-left: 1.15rem;
+  margin: .35rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--soft);
 }
 
 .item li { margin: .1rem 0; }
+.item li b { color: var(--ink); }
 .item li::marker { color: var(--accent); }
 
-.item .text { margin: .4rem 0 0; }
-
-/* Narrow screens: company and place on two lines, with no dot left hanging */
-
-@media (max-width: 35.99rem) {
-  .org .sep { display: none; }
-  .org b { display: block; }
-  .item .head { margin-bottom: .2rem; }
-}
+.item .text { margin: .35rem 0 0; color: var(--soft); }
 
 /* Skills and languages: name on the left, detail on the right */
 
@@ -304,22 +259,22 @@ h1 {
 .pairs dt {
   margin-top: .7rem;
   font-family: var(--sans);
-  font-size: .9rem;
+  font-size: .88rem;
   font-weight: 600;
 }
 
 .pairs dt:first-child { margin-top: 0; }
 
-.pairs dd { max-width: 40rem; margin: .1rem 0 0; }
+.pairs dd { margin: .1rem 0 0; color: var(--soft); }
 
-@media (min-width: 36rem) {
+@media (min-width: 34rem) {
   .pairs {
     display: grid;
-    grid-template-columns: 11.5rem minmax(0, 1fr);
-    gap: .5rem 1.5rem;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: .45rem 1.25rem;
   }
 
-  .pairs dt { margin-top: 0; padding-top: .15rem; }
+  .pairs dt { margin-top: 0; padding-top: .12rem; }
   .pairs dd { margin: 0; }
 }
 
@@ -327,35 +282,28 @@ h1 {
 
 .button {
   display: inline-block;
-  margin-top: .25rem;
-  padding: .6rem 1.3rem;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  font-family: var(--sans);
-  font-size: .95rem;
-  font-weight: 600;
-  color: var(--accent);
-  text-decoration: none;
+  font-family: var(--mono);
+  font-size: .85rem;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
 }
-
-.button:hover { background: var(--accent); color: var(--paper); }
 
 .foot {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: .25rem 1.5rem;
-  padding: 1.2rem 0 2rem;
+  gap: .2rem 1.5rem;
+  padding: 1.1rem 0 2rem;
   border-top: 1px solid var(--line);
-  font-family: var(--sans);
-  font-size: .8rem;
+  font-family: var(--mono);
+  font-size: .72rem;
   color: var(--muted);
 }
 
 .foot p { margin: 0; }
 
-/* Paper: black on white, two pages of A4, the portrait at the top right,
-   the LinkedIn address written out */
+/* Paper: black on white, two pages of A4, the full name as the title,
+   the portrait at the top right, the LinkedIn address written out */
 
 @media print {
   @page { size: A4; margin: 13mm 15mm; }
@@ -363,6 +311,7 @@ h1 {
   :root {
     --paper: #fff;
     --ink: #000;
+    --soft: #000;
     --muted: #3a3a3a;
     --line: #b5b5b5;
     --accent: #000;
@@ -372,6 +321,8 @@ h1 {
   body { background: #fff; line-height: 1.4; }
 
   .top, .skip, .screen { display: none; }
+  .paper { display: inline; }
+  p.paper { display: block; }
   .wrap { width: auto; }
 
   .hero {
@@ -382,13 +333,20 @@ h1 {
     padding: 0 0 1.1rem;
   }
 
-  .intro::before { display: none; }
   .portrait { order: 2; width: 26mm; height: 26mm; margin: 0; }
-  .kicker { margin-bottom: .3rem; }
-  .kicker .sep, .kicker .co { display: inline; color: inherit; }
-  h1 { font-size: 2.1rem; }
-  .lede { margin-top: .35rem; font-size: 1.1rem; }
-  .facts { margin-top: .6rem; }
+
+  .kicker {
+    margin: 0 0 .3rem;
+    font-family: var(--sans);
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  h1 { font-size: 2.1rem; font-weight: 400; }
+  .lede { margin-top: .35rem; font-size: 1.1rem; font-style: italic; }
+  .facts { margin-top: .6rem; font-family: var(--sans); font-size: .9rem; }
 
   .block {
     display: grid;
@@ -397,12 +355,19 @@ h1 {
     padding: .7rem 0;
   }
 
-  .block h2 { margin: .25rem 0 0; }
-  .body p, .item ul, .pairs dd { max-width: none; }
+  .block h2 {
+    margin: .25rem 0 0;
+    font-size: .8rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
   .body p { margin-bottom: .45rem; }
 
   .item { margin-bottom: .7rem; break-inside: avoid; }
-  .item h3 { font-size: 1.1rem; }
+  .item h3 { font-family: var(--serif); font-size: 1.1rem; }
+  .when { font-family: var(--sans); font-size: .875rem; }
+  .org { margin-top: .1rem; font-size: .95rem; }
   .item ul, .item .text { margin-top: .3rem; }
   .item li { margin: .05rem 0; }
   h2, h3 { break-after: avoid; }
@@ -419,7 +384,7 @@ h1 {
   a { text-decoration: none; }
   a[data-print]::after { content: ": " attr(data-print); }
 
-  .button { margin: 0; padding: 0; border: 0; font: inherit; color: inherit; }
+  .button { font: inherit; text-decoration: none; }
 
-  .foot { padding: .6rem 0 0; }
+  .foot { padding: .6rem 0 0; font-family: var(--sans); font-size: .8rem; }
 }
