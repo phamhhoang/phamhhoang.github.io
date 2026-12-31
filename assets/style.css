@@ -38,7 +38,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 1.0625rem/1.65 var(--serif);
+  font: 1.0625rem/1.55 var(--serif);
 }
 
 ::selection { background: var(--accent); color: var(--paper); }
@@ -122,13 +122,13 @@ a:focus-visible {
 /* Name, portrait and first lines.
    The portrait stands above the name on a phone and beside it on a wide screen. */
 
-.hero { padding: 3rem 0 3.25rem; }
+.hero { padding: 2rem 0 2.25rem; }
 
 .portrait {
   display: block;
   width: 7rem;
   height: 7rem;
-  margin: 0 0 1.9rem;
+  margin: 0 0 1.3rem;
   border: 1px solid var(--line);
   border-radius: 50%;
   background: #fff;
@@ -140,7 +140,7 @@ a:focus-visible {
   display: block;
   width: 3rem;
   height: 2px;
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.1rem;
   background: var(--accent);
 }
 
@@ -150,7 +150,7 @@ a:focus-visible {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     column-gap: 3rem;
-    padding: 4.5rem 0 3.75rem;
+    padding: 2.75rem 0 2.5rem;
   }
 
   .portrait {
@@ -186,7 +186,7 @@ h1 {
 
 .lede {
   max-width: 34rem;
-  margin: 1.3rem 0 0;
+  margin: .9rem 0 0;
   font-size: clamp(1.2rem, 2.4vw, 1.45rem);
   font-style: italic;
   line-height: 1.45;
@@ -197,7 +197,7 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   gap: .4rem 1.75rem;
-  margin: 2rem 0 0;
+  margin: 1.2rem 0 0;
   padding: 0;
   list-style: none;
   font-family: var(--sans);
@@ -208,12 +208,12 @@ h1 {
 /* Sections: the title sits in a left rail on wide screens */
 
 .block {
-  padding: 2.5rem 0 2.75rem;
+  padding: 1.6rem 0 1.75rem;
   border-top: 1px solid var(--line);
 }
 
 .block h2 {
-  margin: 0 0 1.25rem;
+  margin: 0 0 .9rem;
   font-family: var(--sans);
   font-size: .8rem;
   font-weight: 600;
@@ -234,14 +234,14 @@ h1 {
 
 .body p {
   max-width: 40rem;
-  margin: 0 0 1rem;
+  margin: 0 0 .7rem;
 }
 
 .body > :last-child { margin-bottom: 0; }
 
 /* One job or one school */
 
-.item { margin: 0 0 1.9rem; }
+.item { margin: 0 0 1.2rem; }
 .item:last-child { margin-bottom: 0; }
 
 .item .head {
@@ -280,14 +280,14 @@ h1 {
 
 .item ul {
   max-width: 40rem;
-  margin: .65rem 0 0;
+  margin: .4rem 0 0;
   padding-left: 1.15rem;
 }
 
-.item li { margin: .2rem 0; }
+.item li { margin: .1rem 0; }
 .item li::marker { color: var(--accent); }
 
-.item .text { margin: .65rem 0 0; }
+.item .text { margin: .4rem 0 0; }
 
 /* Narrow screens: company and place on two lines, with no dot left hanging */
 
@@ -302,7 +302,7 @@ h1 {
 .pairs { margin: 0; }
 
 .pairs dt {
-  margin-top: 1rem;
+  margin-top: .7rem;
   font-family: var(--sans);
   font-size: .9rem;
   font-weight: 600;
@@ -316,7 +316,7 @@ h1 {
   .pairs {
     display: grid;
     grid-template-columns: 11.5rem minmax(0, 1fr);
-    gap: .8rem 1.5rem;
+    gap: .5rem 1.5rem;
   }
 
   .pairs dt { margin-top: 0; padding-top: .15rem; }
@@ -345,7 +345,7 @@ h1 {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: .25rem 1.5rem;
-  padding: 1.5rem 0 3rem;
+  padding: 1.2rem 0 2rem;
   border-top: 1px solid var(--line);
   font-family: var(--sans);
   font-size: .8rem;
