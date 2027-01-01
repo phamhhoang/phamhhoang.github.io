@@ -361,3 +361,39 @@ body:has(.still:checked) .ill * { animation-play-state: paused !important; }
 .sound .waves, .sound.is-on .mute { display: none; } .sound.is-on .waves { display: inline; }
 .sound:hover, .sound.is-on { color: var(--accent); border-color: var(--accent); } .sound:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media print { .sound:not([hidden]) { display: none; } }
+
+/* The line about cookies: small */
+.foot .screen { font-size: .66rem; }
+
+/* Machines at work (tools/machines.py), and the drawings of the AI lessons (tools/ai_lessons.py) */
+.works { position: relative; display: grid; gap: 1.2rem; margin: 1rem 0; } .works figure { margin: 0; }
+.works > .pause { position: static; justify-self: start; border: 1px solid var(--muted); }
+.still:checked ~ figure svg *, body:has(#still:checked) figure svg * { animation-play-state: paused; }
+.works figcaption ol { margin: .4rem 0 0; padding-left: 1.3rem; } .works figcaption li { margin: .12rem 0; } .works figcaption li::marker, svg .n { color: var(--accent); fill: var(--accent); font-weight: 700; }
+@media (min-width: 46rem) { .works figure:has(ol) { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 1.6rem; align-items: center; } .works figure:has(ol) svg { max-width: none; } }
+.works .roll, .works .wheel { transform-box: fill-box; transform-origin: center; }
+.works .hub { fill: none; stroke: var(--paper); stroke-width: 1.4; } .works .mark { fill: none; stroke: var(--ink); stroke-width: 4; stroke-dasharray: 2 42; stroke-dashoffset: 37.2; }
+.mflow .belt { animation: m-belt 2.8s linear infinite; } .mflow .mark { animation: m-mark 2.8s linear infinite; } .mflow .roll { animation: m-turn 8.4s linear infinite; } .mflow .wheel { animation: m-turn 2s linear infinite; }
+.mflow .jt { transform: translateY(-16px); animation: m-jt 2.8s linear infinite; } .mflow .jb { transform: translateY(16px); animation: m-jb 2.8s linear infinite; }
+@keyframes m-belt { to { transform: translateX(44px); } } @keyframes m-mark { to { stroke-dashoffset: -6.8; } } @keyframes m-turn { to { transform: rotate(360deg); } }
+@keyframes m-jt { 0%, 100% { transform: translate(0, -16px); } 22% { transform: translate(-12.3px, -16px); } 36% { transform: translate(-6.2px, 0); } 64% { transform: translate(6.2px, 0); } 78% { transform: translate(12.3px, -16px); } }
+@keyframes m-jb { 0%, 100% { transform: translate(0, 16px); } 22% { transform: translate(-12.3px, 16px); } 36% { transform: translate(-6.2px, 0); } 64% { transform: translate(6.2px, 0); } 78% { transform: translate(12.3px, 16px); } }
+.mpouch .step { animation: m-step 4.4s ease-in-out infinite; } .mpouch .roll { animation: m-third 4.4s ease-in-out infinite; }
+.mpouch .made { opacity: 0; animation: m-made 4.4s linear infinite; } .mpouch .shut { opacity: 0; animation: m-made 4.4s linear infinite; }
+.mpouch .fill { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); animation: m-fill 4.4s linear infinite; }
+.mpouch .grain { fill: none; stroke: var(--muted); stroke-width: 7; stroke-dasharray: 3 4; opacity: 0; animation: m-grain 4.4s linear infinite, m-fall .35s linear infinite; }
+.mpouch .side { opacity: .3; animation: m-side 4.4s ease-in-out infinite; } .mpouch .blade { animation: m-blade 4.4s ease-in-out infinite; } .mpouch .top { animation: m-top 4.4s ease-in-out infinite; }
+@keyframes m-step { 0% { transform: translateX(0); } 28%, 100% { transform: translateX(40px); } } @keyframes m-third { 0% { transform: rotate(0); } 28%, 100% { transform: rotate(180deg); } }
+@keyframes m-made { 0%, 54% { opacity: 0; } 56%, 100% { opacity: 1; } }
+@keyframes m-fill { 0%, 40% { transform: scaleY(0); } 76%, 100% { transform: scaleY(1); } } @keyframes m-grain { 0%, 36% { opacity: 0; } 39%, 74% { opacity: 1; } 77%, 100% { opacity: 0; } } @keyframes m-fall { to { stroke-dashoffset: -7; } }
+@keyframes m-side { 0%, 32% { opacity: .3; } 42%, 62% { opacity: 1; } 74%, 100% { opacity: .3; } }
+@keyframes m-blade { 0%, 34% { transform: translateY(0); } 50% { transform: translateY(60px); } 66%, 100% { transform: translateY(0); } }
+@keyframes m-top { 0%, 34% { transform: translateY(0); } 46%, 62% { transform: translateY(14px); } 76%, 100% { transform: translateY(0); } }
+svg .bx { fill: var(--paper); stroke: var(--muted); stroke-width: 1.3; } svg .hot { stroke: var(--accent); stroke-width: 2; } svg .c0 { fill: var(--muted); } svg .say { font-weight: 700; } svg .none { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.api .ask { fill: var(--accent); animation: m-ask 5s ease-in-out infinite; } .api .ans { fill: var(--second); opacity: 0; animation: m-ans 5s ease-in-out infinite; }
+@keyframes m-ask { 0% { transform: translateX(0); opacity: 0; } 5% { opacity: 1; } 36% { transform: translateX(148px); opacity: 1; } 42%, 100% { transform: translateX(148px); opacity: 0; } }
+@keyframes m-ans { 0%, 50% { transform: translateX(0); opacity: 0; } 55% { transform: translateX(0); opacity: 1; } 88% { transform: translateX(-148px); opacity: 1; } 95%, 100% { transform: translateX(-148px); opacity: 0; } }
+.agent .round { transform-box: view-box; transform-origin: 160px 104px; animation: m-round 7.5s ease-in-out infinite; }
+@keyframes m-round { 0%, 18% { transform: rotate(0); } 33%, 51% { transform: rotate(120deg); } 66%, 84% { transform: rotate(240deg); } 100% { transform: rotate(360deg); } }
+.agent .lit { animation: m-lit 7.5s ease-in-out infinite; } .agent .i2 { animation-delay: 2.5s; } .agent .i3 { animation-delay: 5s; }
+@keyframes m-lit { 0%, 16% { stroke: var(--accent); stroke-width: 2.4; } 24%, 94% { stroke: var(--muted); stroke-width: 1.3; } 100% { stroke: var(--accent); stroke-width: 2.4; } }
