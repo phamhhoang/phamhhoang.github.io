@@ -97,7 +97,7 @@ svg .ar, svg .ah { fill: none; stroke: var(--second); stroke-width: 1.8; }
 .key { margin-left: 1rem; white-space: nowrap; }
 .key i { display: inline-block; width: .7rem; height: .7rem; margin-right: .35rem; border-radius: 2px; vertical-align: -.05rem; }
 .key .k1 { background: var(--accent); }
-.key .k2 { background: var(--second); }
+.key .k2 { background: var(--second); } .key .kx { background: var(--muted); }
 
 details { margin: 0 0 .65rem; }
 summary { cursor: pointer; font-family: var(--sans); font-size: .88rem; color: var(--muted); }
