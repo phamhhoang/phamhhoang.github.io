@@ -50,7 +50,7 @@ svg .v1 { stop-color: #4a3550; } svg .v2 { stop-color: #0c1228; } svg .w1 { stop
 .water small { font-family: var(--mono); font-size: .85rem; font-weight: 700; }
 .fl { position: relative; padding: .5rem 1.05rem .55rem; border-radius: .5rem .5rem 1rem 1rem; background: linear-gradient(#ffd68f, #f2984a); color: #3a1707 !important; font-family: var(--sans); font-weight: 700; font-size: .98rem; box-shadow: 0 0 1.6rem rgb(255 170 80 / .5); animation: float 7s ease-in-out infinite alternate; }
 .fl::after { content: ""; position: absolute; left: 12%; right: 12%; top: calc(100% + 5px); height: 9px; border-radius: 50%; background: rgb(255 180 94 / .38); filter: blur(3px); }
-.f1 { animation-delay: -2s; } .f2 { animation-delay: -4s; } .f3 { animation-delay: -1s; } .f4 { animation-delay: -5s; } .f5 { animation-delay: -3s; }
+.f1 { animation-delay: -2s; } .f2 { animation-delay: -4s; } .f3 { animation-delay: -1s; } .f4 { animation-delay: -5s; } .f5 { animation-delay: -3s; } .f6 { animation-delay: -6s; }
 .fl:hover { box-shadow: 0 0 2.6rem rgb(255 210 130 / .95); }
 @keyframes float { from { transform: translate(-5px, 2px) rotate(-.7deg); } to { transform: translate(5px, -3px) rotate(.7deg); } }
 .still:checked ~ :is(.lan, .water .fl), .still:checked ~ .water .fl, .still:checked ~ svg * { animation-play-state: paused; }

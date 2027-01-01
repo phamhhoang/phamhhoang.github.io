@@ -416,3 +416,9 @@ svg .sea { fill: var(--second); opacity: .16; } svg .room { fill: none; stroke: 
 svg .hd { fill: var(--line); opacity: .6; } .linked .run { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: 100; animation: d-run 8s ease-in-out infinite; }
 .linked .r1 { animation-delay: .5s; } .linked .r3 { animation-delay: 1s; } .linked .r2 { stroke: var(--second); animation-delay: 4s; }
 @keyframes d-run { 0% { stroke-dashoffset: 100; opacity: 1; } 14%, 38% { stroke-dashoffset: 0; opacity: 1; } 46%, 99% { stroke-dashoffset: 0; opacity: 0; } 100% { stroke-dashoffset: 100; opacity: 0; } }
+
+/* Food trends: a field of coffee bushes, a small factory, and the forecast bars of a chart */
+.scene .shrub { fill: var(--shrub); } .scene .berry { fill: none; stroke: #b5382c; stroke-width: 4.4; stroke-linecap: round; } .scene .jutebag { fill: #b98a5c; } .scene .thread, .scene .beanmark { fill: none; stroke: #6d4a2c; stroke-width: 1.8; }
+.scene .puff { fill: none; stroke: #fff; stroke-opacity: .6; stroke-width: 4; stroke-linecap: round; animation: drift 5s ease-in-out infinite alternate; } .scene .puffb { animation-delay: -2s; } .scene .drum { transform-box: fill-box; transform-origin: center; }
+:root { --shrub: #4f6f45; } @media (prefers-color-scheme: dark) { :root { --shrub: #223a30; } .scene .puff { stroke-opacity: .25; } }
+svg .guess { fill-opacity: .45; }
