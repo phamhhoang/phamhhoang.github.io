@@ -285,7 +285,7 @@ svg .p1 { animation-delay: -1.2s; } svg .p2 { animation-delay: -2.4s; }
 .clubs li { display: flex; align-items: center; gap: .8rem; padding: .7rem .75rem; } .clubs .ill { flex: none; width: 5.6rem; height: auto; } .clubs b { overflow-wrap: anywhere; }
 .rswing { animation: rswing 1.5s ease-in-out infinite alternate; } .tball { animation: tball 1.5s ease-in infinite alternate; } .pad { animation: pad .9s ease-in-out infinite alternate; } .pad.late { animation-direction: alternate-reverse; }
 .pongx { animation: pongx .9s linear infinite alternate; } .pongy { animation: pongy 1.8s linear infinite; } .kick { animation: kick 3.6s ease-in-out infinite; } .roll { animation: roll 3.6s ease-out infinite; } .spin { animation: spin 3.6s ease-out infinite; }
-.road { animation: road 1s linear infinite; } .say { animation: say 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 0 100%; } .say.s2 { animation-delay: -2.5s; }
+.road { animation: road 1s linear infinite; } .clubs .say { animation: say 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 0 100%; } .clubs .say.s2 { animation-delay: -2.5s; }
 @keyframes rswing { from { transform: rotate(18deg); } to { transform: rotate(-8deg); } }
 @keyframes tball { from { transform: translate(0, 0); } to { transform: translate(64px, -44px) scale(.7); } } .tball { transform-box: fill-box; transform-origin: center; }
 @keyframes pad { from { transform: rotate(14deg); } to { transform: rotate(-10deg); } }
