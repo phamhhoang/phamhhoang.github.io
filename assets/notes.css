@@ -34,7 +34,7 @@ td.num, th.num { text-align: right; padding-right: 0; padding-left: .9rem; font-
 .year > div { border-top: 1px solid var(--line); padding-bottom: .5rem; }
 .date { padding: .7rem 0 .25rem; }
 .date + .date { border-top: 1px dotted var(--line); }
-.date h4 { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
+.date :is(h3, h4) { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
 .date p { margin: .2rem 0 0; color: var(--soft); }
 .date .meta { display: flex; flex-wrap: wrap; gap: .1rem .9rem; margin: 0 0 .1rem; font-family: var(--mono); font-size: .76rem; color: var(--muted); }
 .date .meta b { font-weight: 600; color: var(--accent); }
@@ -397,3 +397,22 @@ svg .bx { fill: var(--paper); stroke: var(--muted); stroke-width: 1.3; } svg .ho
 @keyframes m-round { 0%, 18% { transform: rotate(0); } 33%, 51% { transform: rotate(120deg); } 66%, 84% { transform: rotate(240deg); } 100% { transform: rotate(360deg); } }
 .agent .lit { animation: m-lit 7.5s ease-in-out infinite; } .agent .i2 { animation-delay: 2.5s; } .agent .i3 { animation-delay: 5s; }
 @keyframes m-lit { 0%, 16% { stroke: var(--accent); stroke-width: 2.4; } 24%, 94% { stroke: var(--muted); stroke-width: 1.3; } 100% { stroke: var(--accent); stroke-width: 2.4; } }
+
+/* Notes on materials (tools/materials.py): film codes, the glass of water, the jaws, the sealing window */
+svg .sea { fill: var(--second); opacity: .16; } svg .room { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 2 4; }
+.jobs td { white-space: nowrap; } .jobs td:last-child { white-space: normal; } .jobs .q { display: inline-block; width: .7rem; height: .7rem; margin-right: .2rem; border: 1.5px solid var(--second); border-radius: 50%; vertical-align: -.05rem; }
+.jobs .q2 { background: var(--second); } .jobs .q1 { background: linear-gradient(90deg, var(--second) 50%, transparent 50%); }
+.mseal .out { fill: none; stroke: var(--accent); stroke-width: 5; } .mseal .in { fill: none; stroke: var(--second); stroke-width: 10; stroke-linejoin: round; } .mseal .out { stroke-linejoin: round; }
+.mseal .heat { fill: var(--muted); } .mseal .goods { fill: var(--ink); } .mseal .loose { opacity: 0; } .mseal .warm { fill: #f2a33a; opacity: 0; }
+.mseal .loose { animation: s-loose 8s linear infinite; } .mseal .shut { animation: s-shut 8s linear infinite; } .mseal .warm { animation: s-warm 8s linear infinite; } .mseal .goods { animation: s-goods 8s linear infinite; }
+.mseal .jl { animation: s-left 8s ease-in-out infinite; } .mseal .jr { animation: s-right 8s ease-in-out infinite; }
+@keyframes s-left { 0%, 8%, 56%, 100% { transform: translateX(0); } 18%, 46% { transform: translateX(29px); } }
+@keyframes s-right { 0%, 8%, 56%, 100% { transform: translateX(0); } 18%, 46% { transform: translateX(-29px); } }
+@keyframes s-loose { 0%, 15% { opacity: 1; } 18%, 97% { opacity: 0; } 100% { opacity: 1; } } @keyframes s-shut { 0%, 15% { opacity: 0; } 18%, 95% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes s-warm { 0%, 19% { opacity: 0; } 38%, 58% { opacity: 1; } 84%, 100% { opacity: 0; } }
+@keyframes s-goods { 0%, 50% { transform: translateY(-112px); opacity: 0; } 52% { transform: translateY(-112px); opacity: 1; } 60%, 95% { transform: translateY(0); opacity: 1; } 98%, 100% { transform: translateY(0); opacity: 0; } }
+
+/* A database (tools/ai_lessons.py): two linked tables */
+svg .hd { fill: var(--line); opacity: .6; } .linked .run { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: 100; animation: d-run 8s ease-in-out infinite; }
+.linked .r1 { animation-delay: .5s; } .linked .r3 { animation-delay: 1s; } .linked .r2 { stroke: var(--second); animation-delay: 4s; }
+@keyframes d-run { 0% { stroke-dashoffset: 100; opacity: 1; } 14%, 38% { stroke-dashoffset: 0; opacity: 1; } 46%, 99% { stroke-dashoffset: 0; opacity: 0; } 100% { stroke-dashoffset: 100; opacity: 0; } }
