@@ -6,11 +6,13 @@
 
 /* ------------------------------------------------ 1. the night */
 .night, .nightstrip { color: #fdf3df; background: #0b1330; }
-.night { position: relative; height: clamp(27rem, calc(100vh - 6.6rem), 56rem); height: clamp(27rem, calc(100svh - 6.6rem), 56rem); margin-top: 1rem; overflow: hidden; isolation: isolate; }
+/* no menu above it: the night starts at the top of the window and leaves a strip of the page below */
+.night { position: relative; height: clamp(27rem, calc(100vh - 3.5rem), 60rem); height: clamp(27rem, calc(100svh - 3.5rem), 60rem); overflow: hidden; isolation: isolate; }
 .night > svg.bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -1; }
 .night .title { position: absolute; left: clamp(1.25rem, 5vw, 5rem); top: clamp(1.6rem, 6vh, 4rem); max-width: 25rem; }
 .night .title h1 { font-size: clamp(2.5rem, 5.2vw, 4.4rem); }
-.night .title p { max-width: 21rem; color: #dcd6e4; font-size: 1.05rem; }
+.night .title p { max-width: 21rem; color: #dcd6e4; font-size: 1.05rem; } .night .title .who { margin-top: .6rem; font-family: var(--sans); font-size: .95rem; } .night .who a { color: #ffd68f; text-decoration: underline; text-underline-offset: .25em; }
+.top.over { position: absolute; top: .8rem; right: 1rem; z-index: 2; padding: 0; } .top.over .sound:not([hidden]) { margin: 0; border-color: rgb(255 255 255 / .28); background: rgb(11 19 48 / .55); color: #dcd6e4; }
 .night a { color: inherit; text-decoration: none; }
 .night a:focus-visible { outline: 3px solid #ffe3a3; outline-offset: 4px; }
 
@@ -32,12 +34,13 @@ svg .v1 { stop-color: #4a3550; } svg .v2 { stop-color: #0c1228; } svg .w1 { stop
 @keyframes up { 0% { transform: translate(0, 0); opacity: 0; } 6% { opacity: .95; } 50% { transform: translate(34px, -310px) scale(.8); opacity: .85; } 100% { transform: translate(-22px, -640px) scale(.45); opacity: 0; } }
 @keyframes lift { from { transform: translateY(0); } to { transform: translateY(-9px); } }
 
-.moon { position: absolute; right: clamp(1rem, 6vw, 7rem); top: clamp(1rem, 5vh, 3.2rem); width: clamp(10.5rem, 17vw, 15rem); aspect-ratio: 1; display: grid; place-items: center; text-align: center; border-radius: 50%; box-shadow: 0 0 5rem 1rem rgb(255 244 214 / .28); transition: box-shadow .5s; }
-.moon svg { position: absolute; inset: 0; width: 100%; height: 100%; } .moon .mo { fill: #f4ecd6; } .moon .cr { fill: #dfd3b6; }
-.moon span { position: relative; max-width: 78%; color: #2a2238; }
-.moon:hover { box-shadow: 0 0 7rem 2.4rem rgb(255 244 214 / .45); }
+/* the moon, and its words in the sky below it */
+.moon { --m: clamp(8rem, 24vh, 13rem); position: absolute; right: clamp(1.2rem, 12vw, 15rem); top: clamp(2.6rem, 8vh, 4.6rem); width: var(--m); text-align: center; }
+.moon svg { display: block; width: var(--m); height: var(--m); border-radius: 50%; box-shadow: 0 0 4.5rem .6rem rgb(255 244 214 / .3); transition: box-shadow .5s; }
+.moon span { display: block; margin: .7rem -1.5rem 0; color: #fdf3df; text-wrap: balance; }
+.moon:hover svg { box-shadow: 0 0 6rem 1.8rem rgb(255 244 214 / .5); } .moon:hover b { text-decoration: underline; text-underline-offset: .25em; }
 :is(.moon, .lan) :is(small, b, i) { display: block; line-height: 1.2; }
-:is(.moon, .lan) small { font-family: var(--mono); font-size: .85rem; font-weight: 700; } :is(.moon, .lan) b { margin: .1rem 0 .2rem; font-size: 1.3rem; } :is(.moon, .lan) i { font-family: var(--sans); font-style: normal; font-size: .84rem; text-wrap: balance; }
+:is(.moon, .lan) small { font-family: var(--mono); font-size: .85rem; font-weight: 700; } :is(.moon, .lan) b { margin: .1rem 0 .2rem; font-size: 1.3rem; } .lan b { font-size: 1.2rem; } :is(.moon, .lan) i { font-family: var(--sans); font-style: normal; font-size: .84rem; text-wrap: balance; }
 
 .lan { position: absolute; width: 10.4rem; aspect-ratio: 120 / 150; filter: drop-shadow(0 0 1.6rem rgb(255 170 80 / .55)); animation: bob 9s ease-in-out infinite alternate; transition: filter .4s; }
 .lan svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -47,36 +50,33 @@ svg .v1 { stop-color: #4a3550; } svg .v2 { stop-color: #0c1228; } svg .w1 { stop
 @keyframes bob { from { transform: translateY(8px) rotate(-1.4deg); } to { transform: translateY(-10px) rotate(1.4deg); } }
 
 .water { position: absolute; left: 0; right: 0; bottom: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .9rem clamp(.8rem, 2.6vw, 2.4rem); padding: 0 1rem; }
-.water small { font-family: var(--mono); font-size: .85rem; font-weight: 700; }
 .fl { position: relative; padding: .5rem 1.05rem .55rem; border-radius: .5rem .5rem 1rem 1rem; background: linear-gradient(#ffd68f, #f2984a); color: #3a1707 !important; font-family: var(--sans); font-weight: 700; font-size: .98rem; box-shadow: 0 0 1.6rem rgb(255 170 80 / .5); animation: float 7s ease-in-out infinite alternate; }
 .fl::after { content: ""; position: absolute; left: 12%; right: 12%; top: calc(100% + 5px); height: 9px; border-radius: 50%; background: rgb(255 180 94 / .38); filter: blur(3px); }
 .f1 { animation-delay: -2s; } .f2 { animation-delay: -4s; } .f3 { animation-delay: -1s; } .f4 { animation-delay: -5s; } .f5 { animation-delay: -3s; } .f6 { animation-delay: -6s; }
 .fl:hover { box-shadow: 0 0 2.6rem rgb(255 210 130 / .95); }
 @keyframes float { from { transform: translate(-5px, 2px) rotate(-.7deg); } to { transform: translate(5px, -3px) rotate(.7deg); } }
-.still:checked ~ :is(.lan, .water .fl), .still:checked ~ .water .fl, .still:checked ~ svg * { animation-play-state: paused; }
-.night .pause { bottom: auto; top: .9rem; right: 1rem; }
 .nightstrip svg.bg { width: 100%; height: clamp(11rem, 23vw, 20rem); }
 
 @media (max-width: 48rem) {
-  .night { height: 50rem; }
-  .night .title { top: 3.1rem; right: 1.25rem; } .night .title h1 { font-size: 2.5rem; } .night .title p { max-width: 17rem; font-size: 1rem; }
-  .moon { top: 12.2rem; right: 1rem; width: 10rem; } .moon b { font-size: 1.1rem; }
-  .lan { width: 8.6rem; } .lan b { font-size: 1.1rem; } .lan span { inset: 15% 17% 19%; } .lan i { font-size: .76rem; }
-  .la0 { left: 1rem; top: 13.4rem; } .la1 { left: auto; right: 1.2rem; top: 23.6rem; } .la2 { left: 1.4rem; top: 25.4rem; }
-  .water { gap: .8rem .7rem; bottom: 1.2rem; } .water small { flex-basis: 100%; text-align: center; } .fl { padding: .42rem .8rem .48rem; font-size: .9rem; }
+  .night { height: 51rem; }
+  .night .title { top: 3.1rem; right: 1.25rem; } .night .title h1 { font-size: 2.5rem; } .night .title p { max-width: none; font-size: 1rem; text-wrap: balance; }
+  .moon { --m: 6.8rem; top: 13rem; right: 2.6rem; } .moon span { margin-top: .5rem; } .moon b { font-size: 1.05rem; }
+  .lan { width: 8.6rem; } .lan b { font-size: 1.02rem; } .lan span { inset: 15% 17% 19%; } .lan i { font-size: .76rem; }
+  .la0 { left: 1rem; top: 13.4rem; } .la1 { left: auto; right: 1.2rem; top: 25.4rem; } .la2 { left: 1.4rem; top: 26.2rem; }
+  .water { gap: .8rem .7rem; bottom: 1.2rem; } .fl { padding: .42rem .8rem .48rem; font-size: .9rem; }
 }
 /* A laptop: the whole night fits on the first screen, with the links on the water. Everything in the sky gets smaller with the height of the window. */
 @media (min-width: 40.01rem) and (max-height: 56rem) {
-  .night { --lw: clamp(7.9rem, 20.5vh, 10.4rem); height: clamp(27rem, calc(100vh - 6.6rem), 56rem); height: clamp(27rem, calc(100svh - 6.6rem), 56rem); }
+  .night { --lw: clamp(7.9rem, 20.5vh, 10.4rem); height: clamp(27rem, calc(100vh - 3.5rem), 60rem); height: clamp(27rem, calc(100svh - 3.5rem), 60rem); }
   .night .title { top: clamp(1.1rem, 4.5vh, 3rem); max-width: 30rem; } .night .title h1 { font-size: clamp(2.1rem, 6.6vh, 3.6rem); } .night .title p { margin-top: .5rem; max-width: 20rem; font-size: clamp(.95rem, 2.2vh, 1.05rem); line-height: 1.45; }
-  .moon { width: clamp(9.6rem, 26vh, 15rem); top: clamp(.9rem, 4vh, 2.6rem); } .moon b { font-size: clamp(1.05rem, 2.6vh, 1.3rem); } .moon :is(small, i) { font-size: .8rem; }
-  .lan { width: var(--lw); } .lan b { font-size: clamp(1.02rem, 2.5vh, 1.3rem); } .lan :is(small, i) { font-size: clamp(.72rem, 1.65vh, .84rem); } .lan span { inset: 15% 18% 19%; }
+  .moon b { font-size: clamp(1rem, 2.5vh, 1.25rem); } .moon small { font-size: .8rem; }
+  .lan { width: var(--lw); } .lan b { font-size: clamp(.95rem, 2.3vh, 1.2rem); } .lan :is(small, i) { font-size: clamp(.72rem, 1.65vh, .84rem); } .lan span { inset: 15% 18% 19%; }
   .la0 { left: max(36%, 27rem); top: 5%; } .la1 { left: max(56%, 36.5rem); top: 21%; } .la2 { left: 19%; top: 43%; }
   .water { bottom: clamp(1rem, 3vh, 1.5rem); gap: .7rem clamp(.7rem, 2.2vw, 2.2rem); }
 }
 @media (min-width: 48.01rem) and (max-width: 64rem) and (max-height: 56rem) { .la1 { left: 58%; top: 45%; } }
 /* Half a laptop screen */
-@media (min-width: 40.01rem) and (max-width: 48rem) and (max-height: 56rem) { .night .title { right: auto; } .night .title h1 { font-size: clamp(2.1rem, 5.6vw, 2.6rem); } .moon { width: clamp(9.6rem, 24vh, 11rem); } .la0 { left: 2%; top: 39%; } .la2 { left: 22%; top: 43%; } .la1 { left: auto; right: 6%; top: 46%; } .water small { flex-basis: auto; } }
+@media (min-width: 40.01rem) and (max-width: 48rem) and (max-height: 56rem) { .night .title { right: auto; } .night .title h1 { font-size: clamp(2.1rem, 5.6vw, 2.6rem); } .moon { --m: clamp(7.4rem, 20vh, 9.5rem); top: 3.2rem; } .la0 { left: 2%; top: 39%; } .la2 { left: 22%; top: 43%; } .la1 { left: auto; right: 6%; top: 46%; } }
 
 /* ------------------------------------------------ 2. the contact sheet */
 .sheet { margin-top: 1rem; padding: clamp(1.6rem, 4vw, 3rem) 0 2.6rem; background: #0c0c0d; color: #f1eee6; --sky2: #f6e3c8; --goldish: #ffe7a8; --karst: #5d7a68; --yel: #e9bf57; --roof: #a4523a; --river: #7fa6a6; }
@@ -142,8 +142,7 @@ svg .v1 { stop-color: #4a3550; } svg .v2 { stop-color: #0c1228; } svg .w1 { stop
 .me :is(svg, img) { display: block; width: 100%; aspect-ratio: 160 / 104; object-fit: cover; object-position: 50% 25%; } .me span { display: block; padding: .55rem .65rem .65rem; }
 @media (max-width: 44rem) { .body .me { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-.station { position: relative; } .station .pause { position: absolute; top: 1rem; right: 1rem; bottom: auto; }
-body:has(.still:checked) :is(.me, .station) * { animation-play-state: paused !important; }
+.station { position: relative; }
 @media (prefers-reduced-motion: reduce) { .night *, .film35 *, .station * { animation: none !important; transition: none !important; } .pick .ring path { stroke-dashoffset: 0; opacity: .92; } .platform .train2 { transform: translateX(300px); } }
 @media print { .night, .sheet, .station { display: none; } }
 

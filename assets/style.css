@@ -1,5 +1,5 @@
-/* Public CV of Pham Hai Hoang.
-   Plain files only: no cookies, nothing loaded from other sites. The CV has no scripts; the Notebook has one, for the sounds.
+/* Pham's Notebook: type, colours, entries.
+   Plain files only: no cookies, nothing loaded from other sites.
    One narrow column: the name as a wordmark, a short greeting, compact entries. */
 
 :root {
@@ -104,7 +104,7 @@ a:focus-visible {
 .top nav {
   display: flex;
   flex-wrap: wrap;
-  gap: .2rem 1.1rem;
+  gap: .2rem .95rem;
   margin-top: .7rem;
   font-family: var(--mono);
   font-size: .8rem;

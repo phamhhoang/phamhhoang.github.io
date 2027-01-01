@@ -1,4 +1,4 @@
-/* Pham's Notebook: what the CV's stylesheet does not have. Load after style.css. */
+/* Pham's Notebook: what style.css does not have. Load after style.css. */
 
 .hero.text { display: block; }
 .hero.text h1 { font-size: 1.9rem; text-wrap: balance; }
@@ -173,8 +173,6 @@ summary:hover { color: var(--accent); }
 
 /* The slim scene at the top of every section */
 .strip svg { height: clamp(10rem, 20vw, 18rem); }
-.strip .pause { bottom: .6rem; }
-:is(.on-ppwr, .on-packaging) .pause { top: .6rem; bottom: auto; }
 .strip + .hero { margin-top: 0; padding-top: 1.9rem; }
 .scene .k0 rect { fill: #8b8f8c; }
 .scene .loop { fill: none; stroke: #f6efe2; stroke-width: 5; } .scene .tip { fill: #f6efe2; }
@@ -224,6 +222,7 @@ summary:hover { color: var(--accent); }
 .scene a:hover .sign rect { fill: #7a2f35; } .scene .thin { stroke-width: 4; }
 .scene .field { fill: var(--field); } .scene .stone { fill: var(--stone); } .scene .door { fill: var(--door); }
 .scene .track { stroke: var(--steel); stroke-width: 3; } .scene .sleepers { stroke: var(--leg); stroke-width: 6; stroke-dasharray: 5 13; }
+.scene .sill { fill: none; stroke: #2b2320; stroke-width: 4; } .scene .case { fill: none; stroke: #2b2320; stroke-width: 2; }
 .scene .car { fill: #f4efe4; } .scene .stripe { stroke: #7a2f35; stroke-width: 5; } .scene .pane { fill: var(--pane); } .scene .wheels { stroke: #2b2f35; stroke-width: 5; stroke-dasharray: 10 14; }
 :root { --pane: #35525f; } @media (prefers-color-scheme: dark) { :root { --pane: #ffc76a; } .scene .car { fill: #b9b6ad; } }
 .train { animation: train 34s linear -13s infinite; }
@@ -299,7 +298,7 @@ svg .p1 { animation-delay: -1.2s; } svg .p2 { animation-delay: -2.4s; }
 @keyframes say { 0%, 100% { transform: scale(1); opacity: 1; } 45% { transform: scale(1); opacity: 1; } 55% { transform: scale(.9); opacity: .35; } 70% { transform: scale(1); opacity: 1; } }
 @media (max-width: 34rem) { .body .sports { grid-template-columns: repeat(2, minmax(0, 1fr)); } .body .clubs { grid-template-columns: minmax(0, 1fr); } }
 
-/* It can be stopped: with the button, with the pointer on a pack, or by the system's "less movement" */
+/* It can be stopped: with the pointer on a pack, or by the system's "less movement". Only the machine drawings have a button */
 .scene:has(a:hover) :is(.packs, .infeed, .reel, .jaw, .scan), .still:checked ~ svg * { animation-play-state: paused; }
 .still { position: absolute; opacity: 0; }
 .pause { position: absolute; right: 1rem; bottom: .8rem; z-index: 1; padding: .25rem .8rem; border-radius: 999px; background: rgb(20 18 16 / .75); color: #f6efe2; font-family: var(--mono); font-size: .75rem; cursor: pointer; }
@@ -310,11 +309,6 @@ svg .p1 { animation-delay: -1.2s; } svg .p2 { animation-delay: -2.4s; }
 
 /* The film card on Other work: a wide, calm picture */
 #projects .card img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; }
-
-/* On a phone: the pause button out of the way */
-@media (max-width: 34rem) {
-  :is(.on-work, .on-cv, .on-cv-it) .pause { top: .6rem; bottom: auto; }
-}
 
 /* Photography: the finder of a camera coming into focus */
 #photography figure svg { max-width: none; }
@@ -421,6 +415,6 @@ svg .hd { fill: var(--line); opacity: .6; } .linked .run { fill: none; stroke: v
 .scene .shrub { fill: var(--shrub); } .scene .berry { fill: none; stroke: #b5382c; stroke-width: 4.4; stroke-linecap: round; } .scene .jutebag { fill: #b98a5c; } .scene .thread, .scene .beanmark { fill: none; stroke: #6d4a2c; stroke-width: 1.8; }
 .scene .puff { fill: none; stroke: #fff; stroke-opacity: .6; stroke-width: 4; stroke-linecap: round; animation: drift 5s ease-in-out infinite alternate; } .scene .puffb { animation-delay: -2s; } .scene .drum { transform-box: fill-box; transform-origin: center; }
 :root { --shrub: #4f6f45; } @media (prefers-color-scheme: dark) { :root { --shrub: #223a30; } .scene .puff { stroke-opacity: .25; } }
-svg .guess { fill-opacity: .45; }
+svg .guess { fill-opacity: .45; } svg .say2 { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
 /* phone: a page with a language switch shows only the icon of the sound button; its name stays for screen readers */
 @media (max-width: 30rem) { .lang { flex: none; } .lang ~ .sound span, .sound:has(~ .lang) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
