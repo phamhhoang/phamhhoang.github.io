@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://phamhhoang.github.io/sitemap.xml

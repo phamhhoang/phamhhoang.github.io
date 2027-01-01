@@ -6,7 +6,7 @@
 
 /* ------------------------------------------------ 1. the night */
 .night, .nightstrip { color: #fdf3df; background: #0b1330; }
-.night { position: relative; height: clamp(40rem, calc(100vh - 7rem), 56rem); margin-top: 1rem; overflow: hidden; isolation: isolate; }
+.night { position: relative; height: clamp(27rem, calc(100vh - 6.6rem), 56rem); height: clamp(27rem, calc(100svh - 6.6rem), 56rem); margin-top: 1rem; overflow: hidden; isolation: isolate; }
 .night > svg.bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -1; }
 .night .title { position: absolute; left: clamp(1.25rem, 5vw, 5rem); top: clamp(1.6rem, 6vh, 4rem); max-width: 25rem; }
 .night .title h1 { font-size: clamp(2.5rem, 5.2vw, 4.4rem); }
@@ -37,7 +37,7 @@ svg .v1 { stop-color: #4a3550; } svg .v2 { stop-color: #0c1228; } svg .w1 { stop
 .moon span { position: relative; max-width: 78%; color: #2a2238; }
 .moon:hover { box-shadow: 0 0 7rem 2.4rem rgb(255 244 214 / .45); }
 :is(.moon, .lan) :is(small, b, i) { display: block; line-height: 1.2; }
-:is(.moon, .lan) small { font-family: var(--mono); font-size: .85rem; font-weight: 700; } :is(.moon, .lan) b { margin: .1rem 0 .2rem; font-size: 1.3rem; } :is(.moon, .lan) i { font-family: var(--sans); font-style: normal; font-size: .84rem; }
+:is(.moon, .lan) small { font-family: var(--mono); font-size: .85rem; font-weight: 700; } :is(.moon, .lan) b { margin: .1rem 0 .2rem; font-size: 1.3rem; } :is(.moon, .lan) i { font-family: var(--sans); font-style: normal; font-size: .84rem; text-wrap: balance; }
 
 .lan { position: absolute; width: 10.4rem; aspect-ratio: 120 / 150; filter: drop-shadow(0 0 1.6rem rgb(255 170 80 / .55)); animation: bob 9s ease-in-out infinite alternate; transition: filter .4s; }
 .lan svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -65,6 +65,18 @@ svg .v1 { stop-color: #4a3550; } svg .v2 { stop-color: #0c1228; } svg .w1 { stop
   .la0 { left: 1rem; top: 13.4rem; } .la1 { left: auto; right: 1.2rem; top: 23.6rem; } .la2 { left: 1.4rem; top: 25.4rem; }
   .water { gap: .8rem .7rem; bottom: 1.2rem; } .water small { flex-basis: 100%; text-align: center; } .fl { padding: .42rem .8rem .48rem; font-size: .9rem; }
 }
+/* A laptop: the whole night fits on the first screen, with the links on the water. Everything in the sky gets smaller with the height of the window. */
+@media (min-width: 40.01rem) and (max-height: 56rem) {
+  .night { --lw: clamp(7.9rem, 20.5vh, 10.4rem); height: clamp(27rem, calc(100vh - 6.6rem), 56rem); height: clamp(27rem, calc(100svh - 6.6rem), 56rem); }
+  .night .title { top: clamp(1.1rem, 4.5vh, 3rem); max-width: 30rem; } .night .title h1 { font-size: clamp(2.1rem, 6.6vh, 3.6rem); } .night .title p { margin-top: .5rem; max-width: 20rem; font-size: clamp(.95rem, 2.2vh, 1.05rem); line-height: 1.45; }
+  .moon { width: clamp(9.6rem, 26vh, 15rem); top: clamp(.9rem, 4vh, 2.6rem); } .moon b { font-size: clamp(1.05rem, 2.6vh, 1.3rem); } .moon :is(small, i) { font-size: .8rem; }
+  .lan { width: var(--lw); } .lan b { font-size: clamp(1.02rem, 2.5vh, 1.3rem); } .lan :is(small, i) { font-size: clamp(.72rem, 1.65vh, .84rem); } .lan span { inset: 15% 18% 19%; }
+  .la0 { left: max(36%, 27rem); top: 5%; } .la1 { left: max(56%, 36.5rem); top: 21%; } .la2 { left: 19%; top: 43%; }
+  .water { bottom: clamp(1rem, 3vh, 1.5rem); gap: .7rem clamp(.7rem, 2.2vw, 2.2rem); }
+}
+@media (min-width: 48.01rem) and (max-width: 64rem) and (max-height: 56rem) { .la1 { left: 58%; top: 45%; } }
+/* Half a laptop screen */
+@media (min-width: 40.01rem) and (max-width: 48rem) and (max-height: 56rem) { .night .title { right: auto; } .night .title h1 { font-size: clamp(2.1rem, 5.6vw, 2.6rem); } .moon { width: clamp(9.6rem, 24vh, 11rem); } .la0 { left: 2%; top: 39%; } .la2 { left: 22%; top: 43%; } .la1 { left: auto; right: 6%; top: 46%; } .water small { flex-basis: auto; } }
 
 /* ------------------------------------------------ 2. the contact sheet */
 .sheet { margin-top: 1rem; padding: clamp(1.6rem, 4vw, 3rem) 0 2.6rem; background: #0c0c0d; color: #f1eee6; --sky2: #f6e3c8; --goldish: #ffe7a8; --karst: #5d7a68; --yel: #e9bf57; --roof: #a4523a; --river: #7fa6a6; }

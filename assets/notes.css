@@ -422,3 +422,5 @@ svg .hd { fill: var(--line); opacity: .6; } .linked .run { fill: none; stroke: v
 .scene .puff { fill: none; stroke: #fff; stroke-opacity: .6; stroke-width: 4; stroke-linecap: round; animation: drift 5s ease-in-out infinite alternate; } .scene .puffb { animation-delay: -2s; } .scene .drum { transform-box: fill-box; transform-origin: center; }
 :root { --shrub: #4f6f45; } @media (prefers-color-scheme: dark) { :root { --shrub: #223a30; } .scene .puff { stroke-opacity: .25; } }
 svg .guess { fill-opacity: .45; }
+/* phone: a page with a language switch shows only the icon of the sound button; its name stays for screen readers */
+@media (max-width: 30rem) { .lang { flex: none; } .lang ~ .sound span, .sound:has(~ .lang) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }

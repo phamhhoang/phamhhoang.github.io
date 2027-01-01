@@ -106,7 +106,7 @@
   document.addEventListener("visibilitychange", () => { if (document.hidden && ctx) ctx.suspend().catch(() => {}); });
 
   // ---------------------------------------------------------------- the switch
-  const show = () => { button.querySelector("span").textContent = on ? "Sound on" : "Sound off"; button.classList.toggle("is-on", on); };
+  const show = () => { button.querySelector("span").textContent = on ? button.dataset.on || "Sound on" : button.dataset.off || "Sound off"; button.classList.toggle("is-on", on); };
   button.addEventListener("click", () => {
     on = !on;
     try { sessionStorage.setItem("sound", on ? "on" : "off"); } catch { /* not kept */ }
