@@ -75,6 +75,8 @@ svg .v1 { stop-color: #4a3550; } svg .v2 { stop-color: #0c1228; } svg .w1 { stop
   .water { bottom: clamp(1rem, 3vh, 1.5rem); gap: .7rem clamp(.7rem, 2.2vw, 2.2rem); }
 }
 @media (min-width: 48.01rem) and (max-width: 64rem) and (max-height: 56rem) { .la1 { left: 58%; top: 45%; } }
+/* A tablet held upright: the lanterns go below the title and the moon, not over them */
+@media (min-width: 48.01rem) and (max-width: 75rem) and (min-height: 56.01rem) { .night .title { max-width: 31rem; } .night .title h1 { font-size: clamp(2.5rem, 4.9vw, 3.6rem); } .la0 { left: 3%; top: 27%; } .la2 { left: 27%; top: 39%; } .la1 { left: auto; right: 5%; top: 44%; } }
 /* Half a laptop screen */
 @media (min-width: 40.01rem) and (max-width: 48rem) and (max-height: 56rem) { .night .title { right: auto; } .night .title h1 { font-size: clamp(2.1rem, 5.6vw, 2.6rem); } .moon { --m: clamp(7.4rem, 20vh, 9.5rem); top: 3.2rem; } .la0 { left: 2%; top: 39%; } .la2 { left: 22%; top: 43%; } .la1 { left: auto; right: 6%; top: 46%; } }
 
